@@ -1,0 +1,12 @@
+<h2>Deploy {{ client.name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for app in client_apps %}
+        <input type="checkbox" name="apps" value="{{ app.id }}">
+        {{ app.app.name }} (branch: {{ app.branch }}) <br>
+    {% endfor %}
+
+    <button type="submit">Deploy</button>
+</form>

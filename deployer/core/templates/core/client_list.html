@@ -1,0 +1,8 @@
+<h2>Clients</h2>
+
+{% for client in clients %}
+    <p>
+        {{ client.name }} - {{ client.ip }}
+        <a href="{% url 'deploy' client.id %}">Deploy</a>
+    </p>
+{% endfor %}
